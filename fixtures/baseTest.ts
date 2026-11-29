@@ -13,7 +13,9 @@ export const test = base.extend({
         url.includes('googleads') ||
         url.includes('doubleclick') ||
         url.includes('googlesyndication') ||
-        url.includes('adservice')
+        url.includes('adservice') ||
+        url.includes('analytics') ||
+        url.includes('facebook')
       ) {
         // Block the ad request
         route.abort();

@@ -20,7 +20,7 @@ export class ProductsPage {
   }
 
   async goto() {
-    await this.page.goto('/products');
+    await this.page.goto('/products', { waitUntil: 'domcontentloaded' });
   }
 
   // Search for a product by name

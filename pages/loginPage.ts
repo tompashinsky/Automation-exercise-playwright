@@ -29,7 +29,7 @@ export class LoginPage {
 
   // Navigate directly to the login page (uses baseURL from config)
   async goto() {
-    await this.page.goto('/login');
+    await this.page.goto('/login', { waitUntil: 'domcontentloaded' });
   }
 
   // Perform the login action with provided credentials
