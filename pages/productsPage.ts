@@ -29,11 +29,19 @@ export class ProductsPage {
     await this.searchButton.click();
   }
 
-  // Add the first visible product in the list to the cart
+  // Add a product to cart by its index (0 = first product, 1 = second product, etc.)
+  async addProductToCartByIndex(index: number) {
+    const addBtn = this.page.locator('.productinfo a.add-to-cart').nth(index);
+    await addBtn.click();
+  }
+
+  // Keep the original method name so existing tests continue working seamlessly
   async addFirstProductToCart() {
-    // Locate the first product card and click its 'Add to cart' button
-    const firstProductAddBtn = this.page.locator('.productinfo a.add-to-cart').first();
-    await firstProductAddBtn.click();
+    await this.addProductToCartByIndex(0);
+  }
+
+  async clickContinueShopping() {
+    await this.continueShoppingButton.click();
   }
 
   // View the cart after adding a product
