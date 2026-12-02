@@ -7,11 +7,13 @@ export class LoginPage {
   readonly loginPasswordInput: Locator;
   readonly loginButton: Locator;
   readonly loginErrorMessage: Locator;
+  readonly logoutLink: Locator;
 
   // Signup form locators
   readonly signupNameInput: Locator;
   readonly signupEmailInput: Locator;
   readonly signupButton: Locator;
+  readonly signupErrorMessage: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -20,11 +22,13 @@ export class LoginPage {
     this.loginPasswordInput = page.locator('[data-qa="login-password"]');
     this.loginButton = page.locator('[data-qa="login-button"]');
     this.loginErrorMessage = page.locator('form[action="/login"] p');
+    this.logoutLink = page.locator('a[href="/logout"]');
 
     // Signup locators
     this.signupNameInput = page.locator('[data-qa="signup-name"]');
     this.signupEmailInput = page.locator('[data-qa="signup-email"]');
     this.signupButton = page.locator('[data-qa="signup-button"]');
+    this.signupErrorMessage = page.locator('form[action="/signup"] p');
   }
 
   // Navigate directly to the login page (uses baseURL from config)
@@ -44,5 +48,10 @@ export class LoginPage {
     await this.signupNameInput.fill(name);
     await this.signupEmailInput.fill(email);
     await this.signupButton.click();
+  }
+
+  // Perform logout action
+  async logout() {
+    await this.logoutLink.click();
   }
 }
