@@ -48,7 +48,7 @@ An automated testing portfolio project built with **Playwright** and **TypeScrip
 1. **Clone the repository:**
    ```bash
    git clone https://github.com
-   cd YOUR_REPO_NAME
+   cd Automation-exercise-playwright
    ```
 2. **Install dependencies:**
    ```bash
