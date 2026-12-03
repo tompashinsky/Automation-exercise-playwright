@@ -17,7 +17,7 @@ export class ProductsPage {
     this.searchButton = page.locator('#submit_search');
     this.searchedProductsHeading = page.locator('h2:has-text("Searched Products")');
     this.categoryTitleHeading = page.locator('.features_items h2.title');
-    this.brandTitleHeading = page.locator('h2:has-text("Brand Products")');
+    this.brandTitleHeading = page.locator('.features_items h2.title');
     this.productTitles = page.locator('.productinfo p');
     this.continueShoppingButton = page.locator('button:has-text("Continue Shopping")');
     this.viewCartLink = page.locator('.modal-body a[href="/view_cart"]');

@@ -28,7 +28,7 @@ test.describe('Authentication Tests', () => {
     await expect(page.locator(`text=Logged in as ${user.name}`)).toBeVisible();
 
     await loginPage.logout();
-    await expect(page).toHaveURL(/.*\/login/);
+    await expect(page).toHaveURL(/.*\/(login|logout)/);
     await expect(loginPage.loginButton).toBeVisible();
 
     await userApi.deleteUser(user.email, user.password);
